@@ -73,7 +73,7 @@ const rawFriendsNotes = [
   "Lucas: [haven't messaged... need to add on fb]",
   "Dienell: [please add me back, i need to ask u]",
   "Asherah: [sending!.. later.]",
-  "Kayleigh: [..also pending.]
+  "Kayleigh: [..also pending.]",
   "Jose (yes, [sobs] I asked.): [er, pending.]",
   "Angel: Happii birthday Mica!!!! Even though I can’t say this to you in person, I really hope you have the most wonderful day today and that the year ahead brings you lots and lots of happiness. Even if we aren’t as close as we used to be and we don’t go to the same school anymore, I’m still super duper grateful to have you as a friend. Looking back, I’m really thankful that our paths crossed during our last year of elem, those memories still mean a lot to me bisan han times where u just talked about sanji. Wishing you all the best today and always!!",
   "Athena: Happy birthday, Jamica \(≧∇≦)/ I hope your day is filled with laughter, joy and blessings, I hope that you have a wonderful birthday and may many more birthdays to come. Thank you for being such a great friend and here's to another amazing year ahead 🥳",
