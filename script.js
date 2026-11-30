@@ -174,14 +174,15 @@ function renderNode(index) {
       const revealDiv = document.createElement("div");
       revealDiv.className = "bday-reveal";
       revealDiv.innerHTML = `
-        <h2>✨ Happy Birthday, My Friend! ✨</h2>
-        <p>May your outfits stay sharp, your boots stay steady, your piano sing, and your pillows stay cool.</p>
-      `;
+        <p>The sky is full of dying stars whose light still travels just to reach us, 
+        and yet none of them outshine what I feel for you—</p>
+        <h2>Happy birthday, my heart. I love you!</h2>
+        `;
       storyLog.appendChild(revealDiv);
 
       const nextPageBtn = document.createElement("button");
       nextPageBtn.className = "nav-btn";
-      nextPageBtn.textContent = "Flip to Next Page (Friends' Notes) →";
+      nextPageBtn.textContent = "Flip to Next Page?";
       nextPageBtn.addEventListener("click", () => turnPage(2));
       choicesBox.appendChild(nextPageBtn);
 
