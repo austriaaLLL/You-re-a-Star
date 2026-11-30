@@ -94,6 +94,12 @@ let currentFullText = "";
 let currentParagraph = null;
 let currentNodeCallback = null;
 
+function scrollStoryToBottom() {
+  requestAnimationFrame(() => {
+    storyLog.scrollTop = storyLog.scrollHeight;
+  });
+}
+
 function loadFriendsNotes() {
   friendsGrid.innerHTML = "";
 
@@ -130,7 +136,7 @@ function typeNarratorText(text, onComplete) {
   typingTimer = setInterval(() => {
     p.textContent += text.charAt(charIndex);
     charIndex++;
-    storyLog.scrollTop = storyLog.scrollHeight;
+    scrollStoryToBottom();
 
     if (charIndex >= text.length) {
       finishTypingImmediately();
@@ -145,7 +151,7 @@ function finishTypingImmediately() {
   if (currentParagraph) {
     currentParagraph.textContent = currentFullText;
   }
-  storyLog.scrollTop = storyLog.scrollHeight;
+  scrollStoryToBottom();
   if (currentNodeCallback) {
     const cb = currentNodeCallback;
     currentNodeCallback = null;
@@ -168,19 +174,18 @@ function renderNode(index) {
       const revealDiv = document.createElement("div");
       revealDiv.className = "bday-reveal";
       revealDiv.innerHTML = `
-        <p>The sky is full of dying stars whose light still travels just to reach us, 
-        and yet none of them outshine what I feel for you—</p>
-        <h2>Happy birthday, my heart. I love you!</h2>
+        <h2>✨ Happy Birthday, My Friend! ✨</h2>
+        <p>May your outfits stay sharp, your boots stay steady, your piano sing, and your pillows stay cool.</p>
       `;
       storyLog.appendChild(revealDiv);
 
       const nextPageBtn = document.createElement("button");
       nextPageBtn.className = "nav-btn";
-      nextPageBtn.textContent = "Flip to the Next Page? →";
+      nextPageBtn.textContent = "Flip to Next Page (Friends' Notes) →";
       nextPageBtn.addEventListener("click", () => turnPage(2));
       choicesBox.appendChild(nextPageBtn);
 
-      storyLog.scrollTop = storyLog.scrollHeight;
+      scrollStoryToBottom();
       return;
     }
 
@@ -196,13 +201,15 @@ function renderNode(index) {
         readerP.className = "reader-line";
         readerP.textContent = choice.text;
         storyLog.appendChild(readerP);
-        storyLog.scrollTop = storyLog.scrollHeight;
+        scrollStoryToBottom();
 
         setTimeout(() => renderNode(choice.next), 750);
       });
 
       choicesBox.appendChild(btn);
     });
+
+    scrollStoryToBottom();
   });
 }
 
