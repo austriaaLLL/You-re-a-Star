@@ -12,38 +12,41 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   justify-content: center;
   align-items: center;
   background-color: var(--dark-bg);
   background-image: url("pattern.png");
-  background-size: 320px auto;
+  background-size: 300px auto;
   background-repeat: repeat;
   font-family: 'Cormorant Garamond', Georgia, serif;
-  padding: 20px;
+  padding: 16px;
   overflow-x: hidden;
 }
 
 .scene {
   width: 100%;
-  max-width: 860px;
+  max-width: 840px;
   perspective: 1600px;
 }
 
 .book-wrapper {
   width: 100%;
-  min-height: 580px;
+  min-height: 560px;
+  max-height: 90dvh;
   background: var(--cream);
   border-radius: 14px;
-  border: 7px solid var(--teal);
+  border: 6px solid var(--teal);
   box-shadow:
-    0 25px 60px rgba(0, 0, 0, 0.85),
-    inset 0 0 45px rgba(191, 63, 63, 0.14),
-    inset 18px 0 28px rgba(44, 26, 22, 0.12);
+    0 20px 50px rgba(0, 0, 0, 0.85),
+    inset 0 0 36px rgba(191, 63, 63, 0.14),
+    inset 14px 0 22px rgba(44, 26, 22, 0.1);
   position: relative;
   overflow: hidden;
   display: flex;
@@ -53,9 +56,9 @@ body {
 .ribbon-bookmark {
   position: absolute;
   top: 0;
-  right: 36px;
-  width: 24px;
-  height: 44px;
+  right: 28px;
+  width: 22px;
+  height: 40px;
   background: var(--coral);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
@@ -68,7 +71,7 @@ body {
   inset: 0;
   background: radial-gradient(circle at center, #231310 0%, #110806 100%);
   z-index: 10;
-  padding: 24px;
+  padding: 18px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -93,40 +96,41 @@ body {
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 32px;
+  padding: 24px 18px;
   box-shadow: inset 0 0 25px rgba(242, 153, 121, 0.15);
 }
 
 .cover-emblem {
   color: #E6C35C;
-  font-size: 1.4rem;
-  letter-spacing: 8px;
-  margin-bottom: 18px;
+  font-size: 1.25rem;
+  letter-spacing: 6px;
+  margin-bottom: 16px;
 }
 
 .cover h1 {
   color: var(--cream);
-  font-size: clamp(2rem, 4vw, 2.9rem);
-  line-height: 1.15;
-  letter-spacing: 2px;
-  margin-bottom: 14px;
+  font-size: clamp(1.85rem, 6vw, 2.85rem);
+  line-height: 1.18;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
   text-shadow: 0 0 14px rgba(242, 153, 121, 0.45);
 }
 
 .cover-subtitle {
   color: var(--peach);
   font-style: italic;
-  font-size: 1.25rem;
-  margin-bottom: 34px;
+  font-size: clamp(1.05rem, 3.5vw, 1.25rem);
+  margin-bottom: 30px;
+  max-width: 320px;
 }
 
 .btn-open {
   background: var(--crimson);
   color: var(--cream);
   border: 2px solid #E6C35C;
-  padding: 13px 34px;
+  padding: 13px 30px;
   font-family: inherit;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: 1px;
   cursor: pointer;
@@ -135,27 +139,27 @@ body {
   transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.btn-open:hover {
-  transform: scale(1.05);
-  background: #a33232;
+.btn-open:active {
+  transform: scale(0.97);
 }
 
 /* Open Pages */
 .page {
-  padding: 38px 46px;
+  padding: 32px 38px;
   flex: 1;
   display: none;
   flex-direction: column;
   justify-content: space-between;
+  min-height: 0; /* Critical for nested flex scrolling on mobile */
 }
 
 .page.active {
   display: flex;
-  animation: pageFadeIn 0.7s ease;
+  animation: pageFadeIn 0.6s ease;
 }
 
 @keyframes pageFadeIn {
-  from { opacity: 0; transform: translateX(12px); }
+  from { opacity: 0; transform: translateX(10px); }
   to { opacity: 1; transform: translateX(0); }
 }
 
@@ -163,35 +167,39 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
   border-bottom: 2px dashed var(--peach);
-  padding-bottom: 12px;
-  margin-bottom: 20px;
-  padding-right: 36px;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  padding-right: 34px;
   color: var(--teal);
   font-weight: 700;
-  letter-spacing: 1.2px;
+  letter-spacing: 1px;
   text-transform: uppercase;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  flex-shrink: 0;
 }
 
 .ink-tag {
   color: var(--crimson);
 }
 
+/* Scrollable Story Container */
 .story-log {
   flex: 1;
   overflow-y: auto;
-  max-height: 330px;
-  padding-right: 12px;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 8px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
   cursor: pointer;
 }
 
 .story-log::-webkit-scrollbar,
 .friends-grid::-webkit-scrollbar {
-  width: 6px;
+  width: 5px;
 }
 
 .story-log::-webkit-scrollbar-thumb,
@@ -200,32 +208,32 @@ body {
   border-radius: 4px;
 }
 
-/* Narrator Glowing Crimson Text */
+/* Narrator Glowing Crimson Stanzas */
 .narrator-line {
   color: var(--crimson);
-  font-size: 1.32rem;
-  line-height: 1.75;
+  font-size: clamp(1.12rem, 3.8vw, 1.32rem);
+  line-height: 1.65;
   white-space: pre-line;
   text-shadow:
-    0 0 8px rgba(191, 63, 63, 0.42),
-    0 0 18px rgba(191, 63, 63, 0.18);
-  max-width: 92%;
+    0 0 8px rgba(191, 63, 63, 0.38),
+    0 0 16px rgba(191, 63, 63, 0.15);
+  max-width: 96%;
 }
 
 /* Reader Golden Ink */
 .reader-line {
   font-family: 'Caveat', cursive;
-  font-size: 1.65rem;
+  font-size: clamp(1.4rem, 4.8vw, 1.65rem);
   font-weight: 700;
+  line-height: 1.3;
   background: linear-gradient(90deg, #8f6800, #d4a017, #9c7200);
   -webkit-background-clip: text;
-  background-clip: text;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 1px 2px rgba(184, 134, 11, 0.3));
   align-self: flex-end;
   text-align: right;
-  max-width: 82%;
-  animation: writeGoldenInk 0.85s ease forwards;
+  max-width: 88%;
+  animation: writeGoldenInk 0.8s ease forwards;
 }
 
 @keyframes writeGoldenInk {
@@ -239,66 +247,76 @@ body {
   }
 }
 
+/* Dialogue Choice Buttons */
 .choices-box {
-  margin-top: 20px;
-  padding-top: 16px;
+  margin-top: 14px;
+  padding-top: 14px;
   border-top: 2px dashed var(--peach);
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  min-height: 68px;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .choice-btn {
   background: #fffbf2;
   border: 2px solid var(--coral);
   color: #36201a;
-  padding: 9px 18px;
-  border-radius: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
   font-family: 'Caveat', cursive;
-  font-size: 1.4rem;
+  font-size: clamp(1.25rem, 4.2vw, 1.4rem);
   font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
   cursor: pointer;
-  transition: all 0.22s ease;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
 .choice-btn:hover {
   background: var(--coral);
   color: var(--cream);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(242, 131, 121, 0.4);
 }
 
+.choice-btn:active {
+  background: var(--coral);
+  color: var(--cream);
+  transform: scale(0.98);
+}
+
+/* Birthday Reveal Banner */
 .bday-reveal {
   text-align: center;
-  padding: 20px;
+  padding: 16px 14px;
   background: rgba(88, 166, 151, 0.14);
   border: 2px solid var(--teal);
   border-radius: 10px;
-  margin-top: 8px;
-  animation: pageFadeIn 0.9s ease;
+  margin-top: 6px;
+  animation: pageFadeIn 0.8s ease;
 }
 
 .bday-reveal h2 {
   color: var(--crimson);
-  font-size: 2.1rem;
+  font-size: clamp(1.55rem, 5.5vw, 2.05rem);
   text-shadow: 0 0 12px rgba(191, 63, 63, 0.45);
   margin-bottom: 6px;
 }
 
 .bday-reveal p {
   color: #2c1a16;
-  font-size: 1.2rem;
+  font-size: clamp(1.05rem, 3.6vw, 1.2rem);
   font-style: italic;
 }
 
-/* Page 2: Friends' Notes */
+/* Page 2: Friends' Notes Grid */
 .friends-grid {
+  flex: 1;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
   overflow-y: auto;
-  max-height: 380px;
+  -webkit-overflow-scrolling: touch;
   padding: 4px;
 }
 
@@ -306,9 +324,9 @@ body {
   background: #fffdf7;
   border: 1px solid var(--peach);
   border-left: 5px solid var(--coral);
-  padding: 18px;
+  padding: 15px 16px;
   border-radius: 8px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -319,15 +337,15 @@ body {
 }
 
 .friend-card p {
-  font-size: 1.15rem;
+  font-size: clamp(1.05rem, 3.6vw, 1.15rem);
   color: #2b1914;
-  line-height: 1.5;
-  margin-bottom: 12px;
+  line-height: 1.48;
+  margin-bottom: 10px;
 }
 
 .friend-card span {
   font-family: 'Caveat', cursive;
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   color: var(--crimson);
   font-weight: 700;
   align-self: flex-end;
@@ -336,25 +354,25 @@ body {
 .page-footer {
   display: flex;
   justify-content: flex-end;
-  margin-top: 16px;
+  margin-top: 14px;
+  flex-shrink: 0;
 }
 
 .nav-btn {
   background: var(--teal);
   color: var(--cream);
   border: none;
-  padding: 11px 24px;
+  padding: 12px 22px;
   border-radius: 24px;
   font-family: inherit;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: background 0.2s ease, transform 0.15s ease;
 }
 
 .nav-btn:hover {
   background: #478a7d;
-  transform: translateY(-1px);
 }
 
 .nav-btn.secondary {
@@ -367,8 +385,54 @@ body {
   color: var(--cream);
 }
 
+/* ==========================================
+   MOBILE PORTRAIT OPTIMIZATIONS
+   ========================================== */
 @media (max-width: 600px) {
-  .page { padding: 26px 22px; }
-  .narrator-line { font-size: 1.18rem; }
-  .reader-line { font-size: 1.45rem; }
+  body {
+    padding: 10px;
+    background-size: 200px auto;
+  }
+
+  .book-wrapper {
+    min-height: 86dvh;
+    max-height: 92dvh;
+    border-width: 5px;
+    border-radius: 12px;
+  }
+
+  .ribbon-bookmark {
+    right: 18px;
+    width: 18px;
+    height: 32px;
+  }
+
+  .cover {
+    padding: 12px;
+  }
+
+  .page {
+    padding: 20px 18px;
+  }
+
+  .page-header {
+    font-size: 0.78rem;
+    padding-right: 24px;
+    margin-bottom: 12px;
+  }
+
+  .choices-box {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .choice-btn,
+  .nav-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .friends-grid {
+    grid-template-columns: 1fr;
+  }
 }
