@@ -67,8 +67,18 @@ const storyNodes = [
 const rawFriendsNotes = [
   "Isha: Happy birthday, Micarrr! I hope you have a wonderful day and enjoy every moment of it. May this new chapter bring you closer to the things you’ve been wishing for. I hope life continues to be kind to you, and that you always have reasons to be happy. Wishing you all the best, the prettiest memories, and of course, the clearest skin as always! Have the best birthday!! 💗",
   "Cyrin: Hyvää Syntymäpäivää Mica!! I hope you have an amazing day. I'll take this as an opportunity to say thank you for being an amazing friend! If you ever need help with anything we're here for ya, so please don't be afraid to approach me. Never change, I love you just the way you are, and if you do want to change, I hope it's because you want to improve yourself for your own good! Again, have a happy happy birthday and also, I'm not letting you forget that on the third of December people are supposed to be giving out sweaters.. heh! (⁠ ⁠╹⁠▽⁠╹⁠ ⁠)",
-  "Nana: [hasn't sent... yet.]",
-  "Jose (yes, I asked): [hasn't sent... yet.]"
+  "Nana: [hana. where. is. it.]",
+  "Lexa: [pending.]",
+  "Euni: [hasn't sent... yet.]",
+  "Lucas: [haven't messaged... need to add on fb]",
+  "Dienell: [please add me back, i need to ask u]",
+  "Asherah: [sending!.. later.]",
+  "Kayleigh: [..also pending.]
+  "Jose (yes, [sobs] I asked.): [er, pending.]",
+  "Angel: Happii birthday Mica!!!! Even though I can’t say this to you in person, I really hope you have the most wonderful day today and that the year ahead brings you lots and lots of happiness. Even if we aren’t as close as we used to be and we don’t go to the same school anymore, I’m still super duper grateful to have you as a friend. Looking back, I’m really thankful that our paths crossed during our last year of elem, those memories still mean a lot to me bisan han times where u just talked about sanji. Wishing you all the best today and always!!",
+  "Athena: Happy birthday, Jamica \(≧∇≦)/ I hope your day is filled with laughter, joy and blessings, I hope that you have a wonderful birthday and may many more birthdays to come. Thank you for being such a great friend and here's to another amazing year ahead 🥳",
+  "Sofia: [to be determined?]",
+  "Francis: [pending: add on dec1?]",
 ];
 
 const storyLog = document.getElementById("storyLog");
