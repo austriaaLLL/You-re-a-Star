@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Most Pedantic Tome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="thestyles.css">
+</head>
+<body>
+
+  <main class="scene">
+    <div class="book-wrapper" id="bookWrapper">
+
+      <!-- Decorative Ribbon Bookmark -->
+      <div class="ribbon-bookmark" aria-hidden="true"></div>
+
+      <!-- BOOK COVER -->
+      <section class="cover" id="bookCover">
+        <div class="cover-border">
+          <span class="cover-emblem">✦ ❦ ✦</span>
+          <h1>Chronicles of a<br>Particular Soul</h1>
+          <p class="cover-subtitle">An excessively poetic &amp; mildly pedantic inquiry (by, yours truly)</p>
+          <button class="btn-open" id="openBookBtn">Unclasp the Tome</button>
+        </div>
+      </section>
+
+      <!-- PAGE 1: INTERACTIVE POEM -->
+      <section class="page active" id="page1">
+        <header class="page-header">
+          <span>Chapter I · The Observation</span>
+          <span class="ink-tag">✦ Crimson &amp; Gold ✦</span>
+        </header>
+
+        <div class="story-log" id="storyLog" title="Click to finish typing"></div>
+
+        <div class="choices-box" id="choicesBox"></div>
+      </section>
+
+      <!-- PAGE 2: FRIENDS' BIRTHDAY MESSAGES -->
+      <section class="page" id="page2">
+        <header class="page-header">
+          <span>Chapter II · The Chorus of Friends</span>
+          <span class="ink-tag">✦ Birthday Wishes ✦</span>
+        </header>
+
+        <div class="friends-grid" id="friendsGrid"></div>
+
+        <footer class="page-footer">
+          <button class="nav-btn secondary" id="backToPoemBtn">← Re-read the Poem</button>
+        </footer>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
