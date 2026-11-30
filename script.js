@@ -67,8 +67,8 @@ const storyNodes = [
 const rawFriendsNotes = [
   "Isha: Happy birthday, Micarrr! I hope you have a wonderful day and enjoy every moment of it. May this new chapter bring you closer to the things you’ve been wishing for. I hope life continues to be kind to you, and that you always have reasons to be happy. Wishing you all the best, the prettiest memories, and of course, the clearest skin as always! Have the best birthday!! 💗",
   "Cyrin: Hyvää Syntymäpäivää Mica!! I hope you have an amazing day. I'll take this as an opportunity to say thank you for being an amazing friend! If you ever need help with anything we're here for ya, so please don't be afraid to approach me. Never change, I love you just the way you are, and if you do want to change, I hope it's because you want to improve yourself for your own good! Again, have a happy happy birthday and also, I'm not letting you forget that on the third of December people are supposed to be giving out sweaters.. heh! (⁠ ⁠╹⁠▽⁠╹⁠ ⁠)",
-  "Nana: Happy bday! Thanks for always bringing style and warmth into every room.",
-  "Jose (I asked, you're welcome): "
+  "Nana: [hasn't sent... yet.]",
+  "Jose (yes, I asked): [hasn't sent... yet.]"
 ];
 
 const storyLog = document.getElementById("storyLog");
