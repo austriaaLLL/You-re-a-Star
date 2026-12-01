@@ -122,6 +122,12 @@ const rawFriendsNotes = [
   "Dienell: [please add me back, i need to ask u]",
   "Asherah: [sending!.. later.]",
   "Kayleigh: [..also pending.]",
+
+  "Eliza: Happy birthday mica!!! Ive known you sonce elementary and youve had one of the kindest and most pure hearted person out " +
+  "there, youve always offered your help and concern to others, always the first to ask if someones okay, and your someone who I " +
+  "know wherever she goes, she'll be a good person, keep growing into a wonderful and an amazing person, keep shining and dont let " +
+  "anyone dim your light, happy birthday micaaaa!!!",
+  
   "Jose (yes, [sobs] I asked.): [er, pending.]",
 
   "Angel: Happii birthday Mica!!!! Even though I can’t say this to you in person, I really hope you have the most " +
