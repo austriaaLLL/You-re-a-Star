@@ -150,7 +150,9 @@ const rawFriendsNotes = [
   "wonderful person you were, even if in different ways now. I REALLY HOPE WE CAN ALL CATCH UP SOON. MAIHA NA HIN DURO OMG " +
   "I love you, Jam!!! Happiest Brithday!!!",
 
-  "Francis: [pending: add on dec1?]",
+  "Francis: HAPPY BIRTHDAY MICAAA, I know it's been awhile na but I still remember going out with you and Louise most of the " +
+  "time to buy coffee and shit my pants han g7, it was really fun getting to know you guys (thx for getting me into veil) I " +
+  "appreciate you, glyzza, jeanie and louise for making me laugh more often 🥳🥳🥳🥳 HPAPY BIRTHDAY ONE PIECE GODS",
 ];
 
 const storyLog = document.getElementById("storyLog");
