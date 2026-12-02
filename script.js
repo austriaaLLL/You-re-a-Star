@@ -130,7 +130,11 @@ const rawFriendsNotes = [
   "know wherever she goes, she'll be a good person, keep growing into a wonderful and an amazing person, keep shining and dont let " +
   "anyone dim your light, happy birthday micaaaa!!!",
 
-  "Jose (yes, [sobs] I asked.): [er, pending.]",
+  "Jose (yes, [sobs] I asked.): Happy Birthday, my love, Jamica Mae Davocol Milangco, I hope you know how much you mean to me and " +
+  "how grateful I am to have you. You bring so much happiness into my days, and I'm truly blessed to have someone like you. I wish " +
+  "you nothing but genuine happiness, good health, success, and everything your heart and mind and souls desires. Never stop being " +
+  "the amazing person you are. I hope I can keep making you smile and create countless beautiful memories with you. Enjoy your special " +
+  "day, my love.",
 
   "Angel: Happii birthday Mica!!!! Even though I can’t say this to you in person, I really hope you have the most " +
   "wonderful day today and that the year ahead brings you lots and lots of happiness. Even if we aren’t as close as we " +
