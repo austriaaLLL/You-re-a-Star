@@ -65,8 +65,10 @@ const storyNodes = [
 ];
 
 const rawFriendsNotes = [
-  "L: Happy birthday, Mica! You’re officially a year older than me now—well, at least for the next ten days. " +
-  "It’s wild to think I’ve known you for almost six years (six... seveeeennn hehahaheha). If you had told the version of me " +
+  "L: Happy birthday, Ftxozäri aylrrtok ngaru, Feliz cumpleaños, Alles Gute zum Geburtstag, Ois Guade zum Geburtstag, " +
+  "Buon compleanno, Feliz aniversário, Z dnem narodzhennya, La mulți ani, and Felix dies natalis, ma yawnne! You’re " +
+  "officially a year older than me now—well, at least for the next ten days. " +
+  "It’s wild to think I’ve known you for almost six years (six... to seveeeennn hehahaheha). If you had told the version of me " +
   "from back then that we’d end up this close, or that we’d still be standing by side all these years later, I honestly " +
   "wouldn't have believed you. Yet somehow, through everything, here we are. Looking back, we’ve lived through almost " +
   "every possible chapter two people can share: we’ve been enemies, rivals, lovers, and friends. Every single one of those " +
@@ -119,7 +121,7 @@ const rawFriendsNotes = [
   "Lexa: [pending.]",
   "Asherah: [sending!.. later.]",
 
-  "Kayleigh: Happy happy happy happy birthday birthday birthday birthday Jamica Mae Milangco!!!!! It is your 16th birthday " +
+  "Kili: Happy happy happy happy birthday birthday birthday birthday Jamica Mae Milangco!!!!! It is your 16th birthday " +
   "and it's Jamica's day!! 😳😳 Unfortunately for you tho, it is the day of the exams, but it's ok cause everybody will be " +
   "there spiritually guiding you..🤫🤫 You spend most of your time with your friends at school and it's honestly so cute and " +
   "sweet how you try to make people's day better,, so I really hope all of your efforts n everything recoil back to you 🥺🥺 " +
@@ -130,11 +132,16 @@ const rawFriendsNotes = [
   "know wherever she goes, she'll be a good person, keep growing into a wonderful and an amazing person, keep shining and dont let " +
   "anyone dim your light, happy birthday micaaaa!!!",
 
+  "Clara: Happi birthday Jamica Mae Davocol Milangco!! I hope you ahve atruly blessed and eventful day today because honestly you " +
+  "deserve it. You have been nothing but a light in a world filled with darkness, a smile in a world full of frowns. Never stop " +
+  "spreading joy, positivity and kindness. Do not let anyone ruin that smile on your face and always believe. again, Happy Birthday " +
+  "and may god bless you on your journey in life!",
+
   "Jose (yes, [sobs] I asked.): Happy Birthday, my love, Jamica Mae Davocol Milangco, I hope you know how much you mean to me and " +
   "how grateful I am to have you. You bring so much happiness into my days, and I'm truly blessed to have someone like you. I wish " +
   "you nothing but genuine happiness, good health, success, and everything your heart and mind and souls desires. Never stop being " +
   "the amazing person you are. I hope I can keep making you smile and create countless beautiful memories with you. Enjoy your special " +
-  "day, my love.",
+  "day, my love. You deserve the very best, I love you.",
 
   "Angel: Happii birthday Mica!!!! Even though I can’t say this to you in person, I really hope you have the most " +
   "wonderful day today and that the year ahead brings you lots and lots of happiness. Even if we aren’t as close as we " +
@@ -294,7 +301,7 @@ function renderNode(index) {
       revealDiv.innerHTML = `
         <p>The sky is full of dying stars whose light still travels just to reach us,
         and yet none of them outshine what I feel for you—</p>
-        <h2>Happy birthday, my heart. I love you!</h2>
+        <h2>Happy birthday, inima mea. I love you.</h2>
       `;
       storyLog.appendChild(revealDiv);
 
