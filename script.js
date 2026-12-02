@@ -118,7 +118,7 @@ const rawFriendsNotes = [
 
   "Lexa: [pending.]",
   "Asherah: [sending!.. later.]",
-  
+
   "Kayleigh: Happy happy happy happy birthday birthday birthday birthday Jamica Mae Milangco!!!!! It is your 16th birthday " +
   "and it's Jamica's day!! 😳😳 Unfortunately for you tho, it is the day of the exams, but it's ok cause everybody will be " +
   "there spiritually guiding you..🤫🤫 You spend most of your time with your friends at school and it's honestly so cute and " +
@@ -129,7 +129,7 @@ const rawFriendsNotes = [
   "there, youve always offered your help and concern to others, always the first to ask if someones okay, and your someone who I " +
   "know wherever she goes, she'll be a good person, keep growing into a wonderful and an amazing person, keep shining and dont let " +
   "anyone dim your light, happy birthday micaaaa!!!",
-  
+
   "Jose (yes, [sobs] I asked.): [er, pending.]",
 
   "Angel: Happii birthday Mica!!!! Even though I can’t say this to you in person, I really hope you have the most " +
@@ -149,7 +149,7 @@ const rawFriendsNotes = [
   "front. You were genuinely light during those days. I hope that, even I don't entirely know you now, you are still the " +
   "wonderful person you were, even if in different ways now. I REALLY HOPE WE CAN ALL CATCH UP SOON. MAIHA NA HIN DURO OMG " +
   "I love you, Jam!!! Happiest Brithday!!!",
-  
+
   "Francis: [pending: add on dec1?]",
 ];
 
@@ -193,6 +193,44 @@ function loadFriendsNotes() {
   });
 }
 
+// Typewriter that preserves HTML tags like <i>...</i> and line breaks (\n)
+function buildTypedHTML(source, visibleChars) {
+  let out = "";
+  let i = 0;
+  let count = 0;
+
+  while (i < source.length && count < visibleChars) {
+    if (source[i] === "<") {
+      const closeIdx = source.indexOf(">", i);
+      if (closeIdx !== -1) {
+        out += source.slice(i, closeIdx + 1);
+        i = closeIdx + 1;
+        continue;
+      }
+    }
+    out += source[i];
+    i++;
+    count++;
+  }
+
+  // Close any open tags cleanly mid-animation
+  const openTags = [...out.matchAll(/<([a-zA-Z0-9]+)[^>]*>/g)].map((m) => m[1]);
+  const closedTags = [...out.matchAll(/<\/([a-zA-Z0-9]+)>/g)].map((m) => m[1]);
+  for (let t = openTags.length - 1; t >= 0; t--) {
+    if (closedTags.length > 0) {
+      closedTags.pop();
+    } else {
+      out += `</${openTags[t]}>`;
+    }
+  }
+
+  return out;
+}
+
+function getPlainLength(source) {
+  return source.replace(/<[^>]*>/g, "").length;
+}
+
 function typeNarratorText(text, onComplete) {
   clearInterval(typingTimer);
   isTyping = true;
@@ -204,13 +242,15 @@ function typeNarratorText(text, onComplete) {
   storyLog.appendChild(p);
   currentParagraph = p;
 
-  let charIndex = 0;
+  const totalChars = getPlainLength(text);
+  let visibleChars = 0;
+
   typingTimer = setInterval(() => {
-    p.textContent += text.charAt(charIndex);
-    charIndex++;
+    visibleChars++;
+    p.innerHTML = buildTypedHTML(text, visibleChars);
     scrollStoryToBottom();
 
-    if (charIndex >= text.length) {
+    if (visibleChars >= totalChars) {
       finishTypingImmediately();
     }
   }, 24);
@@ -221,7 +261,7 @@ function finishTypingImmediately() {
   clearInterval(typingTimer);
   isTyping = false;
   if (currentParagraph) {
-    currentParagraph.textContent = currentFullText;
+    currentParagraph.innerHTML = currentFullText;
   }
   scrollStoryToBottom();
   if (currentNodeCallback) {
@@ -246,10 +286,10 @@ function renderNode(index) {
       const revealDiv = document.createElement("div");
       revealDiv.className = "bday-reveal";
       revealDiv.innerHTML = `
-        <p>The sky is full of dying stars whose light still travels just to reach us, 
+        <p>The sky is full of dying stars whose light still travels just to reach us,
         and yet none of them outshine what I feel for you—</p>
         <h2>Happy birthday, my heart. I love you!</h2>
-        `;
+      `;
       storyLog.appendChild(revealDiv);
 
       const nextPageBtn = document.createElement("button");
