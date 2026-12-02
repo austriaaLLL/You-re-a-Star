@@ -66,8 +66,8 @@ const storyNodes = [
 
 const rawFriendsNotes = [
   "L: Happy birthday, Ftxozäri aylrrtok ngaru, Feliz cumpleaños, Alles Gute zum Geburtstag, Ois Guade zum Geburtstag, " +
-  "Buon compleanno, Feliz aniversário, Z dnem narodzhennya, La mulți ani, and Felix dies natalis, ma yawnne! You’re " +
-  "officially a year older than me now—well, at least for the next ten days. " +
+  "Buon compleanno, Feliz aniversário, Z dnem narodzhennya, La mulți ani, and Felix dies natalis, ma yawnne! You’re" +
+  " officially a year older than me now—well, at least for the next ten days. " +
   "It’s wild to think I’ve known you for almost six years (six... to seveeeennn hehahaheha). If you had told the version of me " +
   "from back then that we’d end up this close, or that we’d still be standing by side all these years later, I honestly " +
   "wouldn't have believed you. Yet somehow, through everything, here we are. Looking back, we’ve lived through almost " +
