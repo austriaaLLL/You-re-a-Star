@@ -117,11 +117,13 @@ const rawFriendsNotes = [
   "away. Hopefully your luck won't ever betray you, and hopefully you l a s t  l o n g. Bye byers vro haphapy birthday🤯🤯",
 
   "Lexa: [pending.]",
-  "Euni: [hasn't sent... yet.]",
-  "Lucas: [haven't messaged... need to add on fb]",
-  "Dienell: [please add me back, i need to ask u]",
   "Asherah: [sending!.. later.]",
-  "Kayleigh: [..also pending.]",
+  
+  "Kayleigh: Happy happy happy happy birthday birthday birthday birthday Jamica Mae Milangco!!!!! It is your 16th birthday " +
+  "and it's Jamica's day!! 😳😳 Unfortunately for you tho, it is the day of the exams, but it's ok cause everybody will be " +
+  "there spiritually guiding you..🤫🤫 You spend most of your time with your friends at school and it's honestly so cute and " +
+  "sweet how you try to make people's day better,, so I really hope all of your efforts n everything recoil back to you 🥺🥺 " +
+  "happy birthday mame 🥳🥳🥳🥳🥳🥳🥳",
 
   "Eliza: Happy birthday mica!!! Ive known you sonce elementary and youve had one of the kindest and most pure hearted person out " +
   "there, youve always offered your help and concern to others, always the first to ask if someones okay, and your someone who I " +
@@ -140,7 +142,14 @@ const rawFriendsNotes = [
   "have a wonderful birthday and may many more birthdays to come. Thank you for being such a great friend and here's to " +
   "another amazing year ahead 🥳",
 
-  "Sofia: [to be determined?]",
+  "Sofia: HAPPIEST BIRTHDAY JAM!!!!! It's been so long talaga since we last talked. I hope that you're doing well and that " +
+  "you're very happy. Grade 6 was genuinely such a roller coaster for me. I didn't have any friends during the first quarter " +
+  "and I thought it would be like that for the rest of the school year. But you were one of the people who helped me through it. " +
+  "Lunches with you guys were the best. Sitting with you was fun. I remember yapping in math and not listening as we sat at the " +
+  "front. You were genuinely light during those days. I hope that, even I don't entirely know you now, you are still the " +
+  "wonderful person you were, even if in different ways now. I REALLY HOPE WE CAN ALL CATCH UP SOON. MAIHA NA HIN DURO OMG " +
+  "I love you, Jam!!! Happiest Brithday!!!",
+  
   "Francis: [pending: add on dec1?]",
 ];
 
