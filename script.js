@@ -91,8 +91,8 @@ const rawFriendsNotes = [
   "Cyrin: Hyvää Syntymäpäivää Mica!! I hope you have an amazing day. I'll take this as an opportunity to say thank you for " +
   "being an amazing friend! If you ever need help with anything we're here for ya, so please don't be afraid to approach me. " +
   "Never change, I love you just the way you are, and if you do want to change, I hope it's because you want to improve " +
-  "yourself for your own good! Again, have a happy happy birthday and also, I'm not letting you forget that on the third of " +
-  "December people are supposed to be giving out sweaters.. heh! (⁠ ⁠╹⁠▽⁠╹⁠ ⁠)",
+  "yourself for your own good! Again, have a happy happy birthday and also, I'm not letting you forget that on the third of" +
+  " December people are supposed to be giving out sweaters.. heh! (⁠ ⁠╹⁠▽⁠╹⁠ ⁠)",
 
   "Nana: Hey vroski, haphap birdday😛😛 your so old... omg 😢, dont worry vro u aging like fine wine vro, getting tastier " +
   "every year. You know vro, it feels like we've been friends since birth but zamn I only knew you since grade 8, like.. " +
