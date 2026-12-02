@@ -5,7 +5,10 @@
   --coral: #F28379;
   --crimson: #BF3F3F;
   --gold-ink: #A67C00;
-  --dark-bg: #120907;
+  --gold-foil: #D8B24C;
+  --leather-dark: #1A0D0A;
+  --leather-mid: #2C1611;
+  --leather-light: #3B1E17;
 }
 
 * {
@@ -21,7 +24,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: var(--dark-bg);
+  background-color: #120907;
   background-image: url("pattern.png");
   background-size: 300px auto;
   background-repeat: repeat;
@@ -32,46 +35,85 @@ body {
 
 .scene {
   width: 100%;
-  max-width: 840px;
-  perspective: 1600px;
+  max-width: 850px;
+  perspective: 1700px;
 }
 
+/* Leather-Bound Book Outer Frame + Stacked Page Edges */
 .book-wrapper {
   width: 100%;
   min-height: 560px;
   max-height: 90dvh;
   background: var(--cream);
-  border-radius: 14px;
-  border: 6px solid var(--teal);
+  border-radius: 6px 16px 16px 6px;
+  border: 3px solid var(--leather-mid);
   box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.85),
-    inset 0 0 36px rgba(191, 63, 63, 0.14),
-    inset 14px 0 22px rgba(44, 26, 22, 0.1);
+    /* Stacked parchment page thickness on right & bottom */
+    4px 4px 0 #DFD1AC,
+    7px 7px 0 #2A1510,
+    10px 10px 0 #CBB98E,
+    13px 13px 0 #23110D,
+    0 28px 55px rgba(0, 0, 0, 0.88),
+    /* Left binding spine & inner page depth */
+    inset 26px 0 24px -14px rgba(26, 13, 10, 0.34),
+    inset 28px 0 2px rgba(216, 178, 76, 0.35),
+    inset 0 0 38px rgba(191, 63, 63, 0.12);
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 
+/* Subtle Leather Spine Ridge along Left Edge */
+.book-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 24px;
+  background: linear-gradient(
+    90deg,
+    #140907 0%,
+    #2F1712 45%,
+    #1B0C09 78%,
+    rgba(27, 12, 9, 0) 100%
+  );
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* Teal & Coral Bookmark Ribbon */
 .ribbon-bookmark {
   position: absolute;
   top: 0;
-  right: 28px;
+  right: 30px;
   width: 22px;
-  height: 40px;
-  background: var(--coral);
+  height: 44px;
+  background: linear-gradient(180deg, var(--teal) 0%, #438578 100%);
+  border-left: 1px solid rgba(242, 232, 201, 0.45);
+  border-right: 1px solid rgba(242, 232, 201, 0.45);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 3px 7px rgba(0, 0, 0, 0.3);
   z-index: 5;
 }
 
-/* Cover */
+/* Tooled Leather Cover */
 .cover {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, #231310 0%, #110806 100%);
+  background:
+    radial-gradient(circle at 25% 20%, rgba(242, 153, 121, 0.08) 0%, transparent 55%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 2px,
+      transparent 2px,
+      transparent 5px
+    ),
+    linear-gradient(145deg, var(--leather-light) 0%, var(--leather-mid) 48%, var(--leather-dark) 100%);
   z-index: 10;
-  padding: 18px;
+  padding: 18px 18px 18px 34px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -86,24 +128,29 @@ body {
   pointer-events: none;
 }
 
+/* Gold-Tooled Stitch Border on Cover */
 .cover-border {
   width: 100%;
   height: 100%;
-  border: 2px solid var(--peach);
-  border-radius: 8px;
+  border: 2px solid var(--gold-foil);
+  outline: 1px dashed rgba(242, 153, 121, 0.45);
+  outline-offset: -7px;
+  border-radius: 4px 10px 10px 4px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 24px 18px;
-  box-shadow: inset 0 0 25px rgba(242, 153, 121, 0.15);
+  padding: 26px 20px;
+  box-shadow:
+    inset 0 0 35px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(216, 178, 76, 0.12);
 }
 
 .cover-emblem {
-  color: #E6C35C;
+  color: var(--gold-foil);
   font-size: 1.25rem;
-  letter-spacing: 6px;
+  letter-spacing: 7px;
   margin-bottom: 16px;
 }
 
@@ -113,7 +160,7 @@ body {
   line-height: 1.18;
   letter-spacing: 1.5px;
   margin-bottom: 12px;
-  text-shadow: 0 0 14px rgba(242, 153, 121, 0.45);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
 }
 
 .cover-subtitle {
@@ -121,36 +168,43 @@ body {
   font-style: italic;
   font-size: clamp(1.05rem, 3.5vw, 1.25rem);
   margin-bottom: 30px;
-  max-width: 320px;
+  max-width: 340px;
 }
 
 .btn-open {
-  background: var(--crimson);
+  background: linear-gradient(180deg, #CC4646 0%, var(--crimson) 100%);
   color: var(--cream);
-  border: 2px solid #E6C35C;
-  padding: 13px 30px;
+  border: 1.5px solid var(--gold-foil);
+  padding: 13px 32px;
   font-family: inherit;
   font-size: 1.15rem;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 1.2px;
   cursor: pointer;
-  border-radius: 30px;
-  box-shadow: 0 0 18px rgba(191, 63, 63, 0.65);
-  transition: transform 0.2s ease, background 0.2s ease;
+  border-radius: 6px;
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn-open:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
 }
 
 .btn-open:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
-/* Open Pages */
+/* Open Parchment Pages */
 .page {
-  padding: 32px 38px;
+  padding: 32px 38px 28px 48px;
   flex: 1;
   display: none;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 0; /* Critical for nested flex scrolling on mobile */
+  min-height: 0;
 }
 
 .page.active {
@@ -169,13 +223,14 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
-  border-bottom: 2px dashed var(--peach);
+  border-bottom: 1px solid rgba(191, 63, 63, 0.28);
+  box-shadow: 0 1px 0 rgba(88, 166, 151, 0.25);
   padding-bottom: 10px;
   margin-bottom: 14px;
   padding-right: 34px;
   color: var(--teal);
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 1.1px;
   text-transform: uppercase;
   font-size: 0.85rem;
   flex-shrink: 0;
@@ -185,12 +240,12 @@ body {
   color: var(--crimson);
 }
 
-/* Scrollable Story Container */
+/* Scrollable Story Log */
 .story-log {
   flex: 1;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding-right: 8px;
+  padding-right: 10px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -204,7 +259,7 @@ body {
 
 .story-log::-webkit-scrollbar-thumb,
 .friends-grid::-webkit-scrollbar-thumb {
-  background: var(--peach);
+  background: rgba(191, 63, 63, 0.35);
   border-radius: 4px;
 }
 
@@ -228,7 +283,6 @@ body {
   line-height: 1.3;
   background: linear-gradient(90deg, #8f6800, #d4a017, #9c7200);
   -webkit-background-clip: text;
-  background-clip: text;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 1px 2px rgba(184, 134, 11, 0.3));
   align-self: flex-end;
@@ -248,11 +302,11 @@ body {
   }
 }
 
-/* Dialogue Choice Buttons */
+/* Marginalia-Style Dialogue Choices */
 .choices-box {
   margin-top: 14px;
   padding-top: 14px;
-  border-top: 2px dashed var(--peach);
+  border-top: 1px solid rgba(191, 63, 63, 0.25);
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -260,11 +314,12 @@ body {
 }
 
 .choice-btn {
-  background: #fffbf2;
-  border: 2px solid var(--coral);
-  color: #36201a;
+  background: rgba(255, 250, 238, 0.72);
+  border: 1.5px solid var(--coral);
+  border-left: 4px solid var(--crimson);
+  color: var(--leather-dark);
   padding: 10px 16px;
-  border-radius: 10px;
+  border-radius: 4px 8px 8px 4px;
   font-family: 'Caveat', cursive;
   font-size: clamp(1.25rem, 4.2vw, 1.4rem);
   font-weight: 600;
@@ -286,13 +341,15 @@ body {
   transform: scale(0.98);
 }
 
-/* Birthday Reveal Banner */
+/* Birthday Reveal Plaque */
 .bday-reveal {
   text-align: center;
-  padding: 16px 14px;
-  background: rgba(88, 166, 151, 0.14);
-  border: 2px solid var(--teal);
-  border-radius: 10px;
+  padding: 18px 16px;
+  background: rgba(242, 153, 121, 0.14);
+  border: 1.5px solid var(--teal);
+  outline: 1px dashed rgba(191, 63, 63, 0.35);
+  outline-offset: -5px;
+  border-radius: 6px;
   margin-top: 6px;
   animation: pageFadeIn 0.8s ease;
 }
@@ -301,16 +358,17 @@ body {
   color: var(--crimson);
   font-size: clamp(1.55rem, 5.5vw, 2.05rem);
   text-shadow: 0 0 12px rgba(191, 63, 63, 0.45);
-  margin-bottom: 6px;
+  margin-top: 8px;
 }
 
 .bday-reveal p {
-  color: #2c1a16;
+  color: var(--leather-dark);
   font-size: clamp(1.05rem, 3.6vw, 1.2rem);
   font-style: italic;
+  line-height: 1.55;
 }
 
-/* Page 2: Friends' Notes Grid */
+/* Page 2: Friends' Notes (Book Slip / Letter Leaves) */
 .friends-grid {
   flex: 1;
   display: grid;
@@ -322,31 +380,33 @@ body {
 }
 
 .friend-card {
-  background: #fffdf7;
-  border: 1px solid var(--peach);
-  border-left: 5px solid var(--coral);
-  padding: 15px 16px;
-  border-radius: 8px;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+  background: #FAF3DF;
+  border: 1px solid rgba(44, 22, 17, 0.18);
+  border-top: 3px solid var(--coral);
+  padding: 16px 18px;
+  border-radius: 4px;
+  box-shadow:
+    2px 3px 8px rgba(26, 13, 10, 0.08),
+    inset 0 0 18px rgba(242, 153, 121, 0.08);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
 .friend-card:nth-child(even) {
-  border-left-color: var(--teal);
+  border-top-color: var(--teal);
 }
 
 .friend-card p {
   font-size: clamp(1.05rem, 3.6vw, 1.15rem);
-  color: #2b1914;
-  line-height: 1.48;
-  margin-bottom: 10px;
+  color: var(--leather-dark);
+  line-height: 1.52;
+  margin-bottom: 12px;
 }
 
 .friend-card span {
   font-family: 'Caveat', cursive;
-  font-size: 1.35rem;
+  font-size: 1.38rem;
   color: var(--crimson);
   font-weight: 700;
   align-self: flex-end;
@@ -362,12 +422,13 @@ body {
 .nav-btn {
   background: var(--teal);
   color: var(--cream);
-  border: none;
-  padding: 12px 22px;
-  border-radius: 24px;
+  border: 1px solid rgba(26, 13, 10, 0.25);
+  padding: 11px 22px;
+  border-radius: 6px;
   font-family: inherit;
   font-size: 1.05rem;
   font-weight: 700;
+  letter-spacing: 0.5px;
   cursor: pointer;
   transition: background 0.2s ease, transform 0.15s ease;
 }
@@ -378,7 +439,7 @@ body {
 
 .nav-btn.secondary {
   background: var(--peach);
-  color: #2b1914;
+  color: var(--leather-dark);
 }
 
 .nav-btn.secondary:hover {
@@ -398,22 +459,30 @@ body {
   .book-wrapper {
     min-height: 86dvh;
     max-height: 92dvh;
-    border-width: 5px;
-    border-radius: 12px;
+    border-radius: 4px 12px 12px 4px;
+    box-shadow:
+      3px 3px 0 #DFD1AC,
+      5px 5px 0 #2A1510,
+      0 18px 40px rgba(0, 0, 0, 0.85),
+      inset 16px 0 18px -10px rgba(26, 13, 10, 0.32);
+  }
+
+  .book-wrapper::before {
+    width: 15px;
   }
 
   .ribbon-bookmark {
     right: 18px;
     width: 18px;
-    height: 32px;
+    height: 34px;
   }
 
   .cover {
-    padding: 12px;
+    padding: 12px 12px 12px 22px;
   }
 
   .page {
-    padding: 20px 18px;
+    padding: 20px 18px 18px 26px;
   }
 
   .page-header {
