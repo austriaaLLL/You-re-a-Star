@@ -117,9 +117,10 @@ const rawFriendsNotes = [
   "nothing gon happen vro. So.. y e s... And I know that you know, but like just wanna say it, you are your own person. " +
   "Don't go following what others labeled you to be. Just be yourself. Those hate comments? Fart it all out vro, and fan it " +
   "away. Hopefully your luck won't ever betray you, and hopefully you l a s t  l o n g. Bye byers vro haphapy birthday🤯🤯",
-
-  "Lexa: [pending.]",
-  "Asherah: [sending!.. later.]",
+  
+  "Alphasherah: hihhi happy 15th brthday to you jamicaa!!🤤🤤 i hope your upcoming days are filled with positivity always " +
+  "and everything that makes you the happiest. i also hope that you never lose your captivating shine and for this year to " +
+  "bring you your biggest wins yet",
 
   "Kili: Happy happy happy happy birthday birthday birthday birthday Jamica Mae Milangco!!!!! It is your 16th birthday " +
   "and it's Jamica's day!! 😳😳 Unfortunately for you tho, it is the day of the exams, but it's ok cause everybody will be " +
