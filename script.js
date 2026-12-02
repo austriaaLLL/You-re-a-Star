@@ -117,6 +117,13 @@ const rawFriendsNotes = [
   "nothing gon happen vro. So.. y e s... And I know that you know, but like just wanna say it, you are your own person. " +
   "Don't go following what others labeled you to be. Just be yourself. Those hate comments? Fart it all out vro, and fan it " +
   "away. Hopefully your luck won't ever betray you, and hopefully you l a s t  l o n g. Bye byers vro haphapy birthday🤯🤯",
+
+  "Euni: Happy is the birthday Jam!!! I would like to thank you for being such an amazing friend, classmate, and one of the " +
+  "best seatmates I could ever ask for. I'm so glad that our friendship is back to what it used to be, but this time, it's " +
+  "even stronger. Thank you for putting up with all the cliché jokes I tell you, akon mga utang... and basically just " +
+  "indulging me in all the bs i do. I actugenuiliterally feel so blessed to have a friend like you. Like I don't think I'll " +
+  "ever find another person same as you. Once again, Happy is the birthday Jam!! I wish you nothing but good health, happiness, " +
+  "and a super duper ultra mega amazing year ahead 😋",
   
   "Alphasherah: hihhi happy 15th brthday to you jamicaa!!🤤🤤 i hope your upcoming days are filled with positivity always " +
   "and everything that makes you the happiest. i also hope that you never lose your captivating shine and for this year to " +
