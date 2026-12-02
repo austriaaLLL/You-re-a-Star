@@ -39,7 +39,7 @@ body {
   perspective: 1700px;
 }
 
-/* Leather-Bound Book Outer Frame + Stacked Page Edges */
+/* Leather-Bound Book Outer Frame n Stacked Page Edges */
 .book-wrapper {
   width: 100%;
   min-height: 560px;
@@ -83,7 +83,7 @@ body {
   pointer-events: none;
 }
 
-/* Teal & Coral Bookmark Ribbon */
+/* Teal-Coral Bookmark Ribbon */
 .ribbon-bookmark {
   position: absolute;
   top: 0;
